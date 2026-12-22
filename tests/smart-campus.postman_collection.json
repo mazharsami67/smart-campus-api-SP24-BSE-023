@@ -60,10 +60,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test(\"Healthy\", () => pm.expect(data.status).to.equal('ok'));"
+              "pm.test(\"Healthy\", () => pm.expect(data.status).to.equal('ok'));",
+              "})();"
             ]
           }
         }
@@ -96,13 +98,15 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
               "pm.test(\"No password hash\", () => pm.expect(data.user).not.to.have.property('password'));",
               "pm.test(\"Correct role\", () => pm.expect(data.user.role).to.equal('admin'));",
               "pm.collectionVariables.set('adminToken', data.token);",
-              "pm.collectionVariables.set('adminId', data.user._id);"
+              "pm.collectionVariables.set('adminId', data.user._id);",
+              "})();"
             ]
           }
         }
@@ -126,10 +130,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test(\"No password hash\", () => pm.expect(data.user).not.to.have.property('password'));"
+              "pm.test(\"No password hash\", () => pm.expect(data.user).not.to.have.property('password'));",
+              "})();"
             ]
           }
         }
@@ -162,13 +168,15 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
               "pm.test(\"No password hash\", () => pm.expect(data.user).not.to.have.property('password'));",
               "pm.test(\"Correct role\", () => pm.expect(data.user.role).to.equal('student'));",
               "pm.collectionVariables.set('ownerToken', data.token);",
-              "pm.collectionVariables.set('ownerId', data.user._id);"
+              "pm.collectionVariables.set('ownerId', data.user._id);",
+              "})();"
             ]
           }
         }
@@ -192,10 +200,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test(\"No password hash\", () => pm.expect(data.user).not.to.have.property('password'));"
+              "pm.test(\"No password hash\", () => pm.expect(data.user).not.to.have.property('password'));",
+              "})();"
             ]
           }
         }
@@ -228,13 +238,15 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
               "pm.test(\"No password hash\", () => pm.expect(data.user).not.to.have.property('password'));",
               "pm.test(\"Correct role\", () => pm.expect(data.user.role).to.equal('student'));",
               "pm.collectionVariables.set('otherToken', data.token);",
-              "pm.collectionVariables.set('otherId', data.user._id);"
+              "pm.collectionVariables.set('otherId', data.user._id);",
+              "})();"
             ]
           }
         }
@@ -258,10 +270,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test(\"No password hash\", () => pm.expect(data.user).not.to.have.property('password'));"
+              "pm.test(\"No password hash\", () => pm.expect(data.user).not.to.have.property('password'));",
+              "})();"
             ]
           }
         }
@@ -280,10 +294,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -316,10 +332,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -352,11 +370,13 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
               "pm.test(\"Student only\", () => pm.expect(data.user.role).to.equal('student'));",
-              "pm.test(\"No password hash\", () => pm.expect(data.user).not.to.have.property('password'));"
+              "pm.test(\"No password hash\", () => pm.expect(data.user).not.to.have.property('password'));",
+              "})();"
             ]
           }
         }
@@ -389,10 +409,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -425,10 +447,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -461,10 +485,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -488,10 +514,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test(\"Matches seeded open requests\", () => pm.expect(data.data).to.deep.equal([{category:'IT Support',count:1},{category:'Library',count:1},{category:'Lost & Found',count:1},{category:'Transport',count:1}]));"
+              "pm.test(\"Matches seeded open requests\", () => pm.expect(data.data).to.deep.equal([{category:'IT Support',count:1},{category:'Library',count:1},{category:'Lost & Found',count:1},{category:'Transport',count:1}]));",
+              "})();"
             ]
           }
         }
@@ -515,11 +543,13 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
               "pm.test(\"6 seeded records\", () => pm.expect(data.total).to.equal(6));",
-              "pm.test(\"Max limit 50\", () => pm.expect(data.limit).to.equal(50));"
+              "pm.test(\"Max limit 50\", () => pm.expect(data.limit).to.equal(50));",
+              "})();"
             ]
           }
         }
@@ -543,12 +573,14 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
               "pm.test(\"Only own records\", () => pm.expect(data.data.every(r => r.createdBy === pm.collectionVariables.get('ownerId'))).to.be.true);",
               "pm.test(\"3 own records\", () => pm.expect(data.total).to.equal(3));",
-              "pm.test(\"Page length\", () => pm.expect(data.data.length).to.equal(2));"
+              "pm.test(\"Page length\", () => pm.expect(data.data.length).to.equal(2));",
+              "})();"
             ]
           }
         }
@@ -572,12 +604,14 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
               "pm.test(\"Only own records\", () => pm.expect(data.data.every(r => r.createdBy === pm.collectionVariables.get('otherId'))).to.be.true);",
               "pm.test(\"3 own records\", () => pm.expect(data.total).to.equal(3));",
-              "pm.test(\"Page length\", () => pm.expect(data.data.length).to.equal(2));"
+              "pm.test(\"Page length\", () => pm.expect(data.data.length).to.equal(2));",
+              "})();"
             ]
           }
         }
@@ -601,10 +635,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test(\"Single matched request\", () => pm.expect(data.total).to.equal(1));"
+              "pm.test(\"Single matched request\", () => pm.expect(data.total).to.equal(1));",
+              "})();"
             ]
           }
         }
@@ -628,10 +664,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -668,12 +706,14 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
               "pm.test(\"Default status\", () => pm.expect(data.request.status).to.equal('Submitted'));",
               "pm.test(\"Default priority\", () => pm.expect(data.request.priority).to.equal('Medium'));",
-              "pm.collectionVariables.set('requestId', data.request._id);"
+              "pm.collectionVariables.set('requestId', data.request._id);",
+              "})();"
             ]
           }
         }
@@ -710,10 +750,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.collectionVariables.set('adminRequestId', data.request._id);"
+              "pm.collectionVariables.set('adminRequestId', data.request._id);",
+              "})();"
             ]
           }
         }
@@ -750,10 +792,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.collectionVariables.set('otherRequestId', data.request._id);"
+              "pm.collectionVariables.set('otherRequestId', data.request._id);",
+              "})();"
             ]
           }
         }
@@ -772,10 +816,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -794,10 +840,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -816,10 +864,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -838,10 +888,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -860,10 +912,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -882,10 +936,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -904,10 +960,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -926,10 +984,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -953,9 +1013,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
-              "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));"
+              "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
+              "})();"
             ]
           }
         }
@@ -992,9 +1054,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
-              "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));"
+              "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
+              "})();"
             ]
           }
         }
@@ -1018,9 +1082,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
-              "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));"
+              "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
+              "})();"
             ]
           }
         }
@@ -1057,9 +1123,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
-              "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));"
+              "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
+              "})();"
             ]
           }
         }
@@ -1083,10 +1151,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1123,10 +1193,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1150,10 +1222,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1190,10 +1264,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1230,10 +1306,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1257,10 +1335,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1297,10 +1377,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1337,10 +1419,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1364,10 +1448,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1404,10 +1490,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1444,10 +1532,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1484,10 +1574,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1524,10 +1616,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1551,10 +1645,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1578,10 +1674,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1618,10 +1716,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1658,10 +1758,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1685,10 +1787,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1712,10 +1816,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1752,10 +1858,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1792,10 +1900,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1832,10 +1942,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1872,10 +1984,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1912,10 +2026,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1952,10 +2068,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -1992,10 +2110,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -2032,10 +2152,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test(\"Assigned\", () => pm.expect(data.request.status).to.equal('Assigned'));"
+              "pm.test(\"Assigned\", () => pm.expect(data.request.status).to.equal('Assigned'));",
+              "})();"
             ]
           }
         }
@@ -2072,10 +2194,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -2112,10 +2236,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -2139,10 +2265,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -2179,9 +2307,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
-              "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));"
+              "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
+              "})();"
             ]
           }
         }
@@ -2218,10 +2348,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -2258,10 +2390,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -2298,10 +2432,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test(\"Correct status\", () => pm.expect(data.request.status).to.equal('In Progress'));"
+              "pm.test(\"Correct status\", () => pm.expect(data.request.status).to.equal('In Progress'));",
+              "})();"
             ]
           }
         }
@@ -2338,10 +2474,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test(\"Correct status\", () => pm.expect(data.request.status).to.equal('Resolved'));"
+              "pm.test(\"Correct status\", () => pm.expect(data.request.status).to.equal('Resolved'));",
+              "})();"
             ]
           }
         }
@@ -2378,10 +2516,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test(\"Correct status\", () => pm.expect(data.request.status).to.equal('Closed'));"
+              "pm.test(\"Correct status\", () => pm.expect(data.request.status).to.equal('Closed'));",
+              "})();"
             ]
           }
         }
@@ -2418,10 +2558,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));"
+              "pm.test('Error message', () => pm.expect(data.message).to.be.a('string'));",
+              "})();"
             ]
           }
         }
@@ -2517,10 +2659,12 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "(() => {",
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
               "const data = pm.response.json();",
               "pm.test('No stack exposure', () => pm.expect(data).not.to.have.property('stack'));",
-              "pm.test(\"Open counts correct\", () => pm.expect(data.data).to.deep.equal([{category:'IT Support',count:1},{category:'Library',count:1},{category:'Lost & Found',count:1},{category:'Transport',count:1}]));"
+              "pm.test(\"Open counts correct\", () => pm.expect(data.data).to.deep.equal([{category:'IT Support',count:1},{category:'Library',count:1},{category:'Lost & Found',count:1},{category:'Transport',count:1}]));",
+              "})();"
             ]
           }
         }
